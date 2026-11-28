@@ -39,7 +39,7 @@ in Git and updated automatically by GitHub Actions.
 
 ## Sources
 
-The default configuration in [`sources.json`](sources.json) contains 18 feeds:
+The default configuration in [`sources.json`](sources.json) contains 20 feeds:
 
 | Bot ID | Provider / Bot | Official Feed |
 | --- | --- | --- |
@@ -61,12 +61,17 @@ The default configuration in [`sources.json`](sources.json) contains 18 feeds:
 | `ccbot` | Common Crawl / CCBot | [ccbot.json](https://index.commoncrawl.org/ccbot.json) |
 | `perplexitybot` | PerplexityBot | [perplexitybot.json](https://www.perplexity.ai/perplexitybot.json) |
 | `perplexity-user` | Perplexity-User | [perplexity-user.json](https://www.perplexity.ai/perplexity-user.json) |
+| `amzn-searchbot` | Amazon / Amzn-SearchBot | [searchbot-ip-addresses](https://developer.amazon.com/amazonbot/searchbot-ip-addresses/) (JSON embedded in HTML) |
+| `facebookexternalhit` | Meta / facebookexternalhit (link previews) | [AS32934 announced prefixes](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&sourceapp=bot-ips) via RIPEstat |
 
 The original 12 URLs were discovered through [adver.tools/bot-ips](https://adver.tools/bot-ips/).
 The additional feeds are documented by [Apple](https://support.apple.com/en-us/119829),
-[Seznam](https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/), and
-[Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests).
-All feeds were directly checked on September 8, 2026. The program does **not**
+[Seznam](https://o-seznam.cz/napoveda/vyhledavani/en/seznambot-crawler/),
+[Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests),
+[Amazon](https://developer.amazon.com/amazonbot), and
+[Meta](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers).
+All feeds were directly checked on September 8, 2026; the Amazon and Meta sources
+were checked on November 28, 2026. The program does **not**
 scrape these documentation pages or download data from adver.tools at runtime;
 it fetches the configured feeds directly.
 
@@ -75,6 +80,15 @@ fetchers generally ignore `robots.txt`, and the user-controlled feed includes
 fetches from applications hosted on Google Cloud, not just Google's own products.
 Do not treat these ranges as an automatic Googlebot allowlist. Use per-bot JSON
 entries when selecting trusted categories; the combined TXT includes all feeds.
+
+Amazon publishes the Amzn-SearchBot list only as a JSON code block inside an
+HTML page, read with the `amazon-html` adapter. Meta publishes no crawler-specific
+IP list for facebookexternalhit. The `facebookexternalhit` entry therefore contains
+**every prefix announced by Meta's network, AS32934**, as reported by RIPEstat.
+This covers all of Meta's own infrastructure, not just the crawler, and its
+`creation_time` is the end of RIPEstat's query window, not a Meta timestamp.
+Treat it as "the request comes from Meta's network," not as proof of a link-preview
+fetch.
 
 Coverage is limited to those feeds. This is not an exhaustive directory of all
 crawlers, all Google services, or all infrastructure owned by each provider.
@@ -176,8 +190,26 @@ Edit `sources.json` or supply another configuration with `--sources`:
 ```
 
 The configuration must be a nonempty JSON object with nonempty bot IDs and HTTPS
-URLs without embedded credentials. Each feed must return a nonempty `prefixes`
-array in the following format:
+URLs without embedded credentials. A value is either a URL string, which uses the
+standard `prefixes` format, or an object with `url` and an optional `format`:
+
+```json
+{
+  "amzn-searchbot": {
+    "url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
+    "format": "amazon-html"
+  }
+}
+```
+
+| Format | Input |
+| --- | --- |
+| `prefixes` (default) | JSON feed in the standard format shown below |
+| `amazon-html` | HTML page with exactly one `<pre><code>` JSON block whose prefixes use `ip_prefix` / `ipv6_prefix` |
+| `ripestat-announced-prefixes` | [RIPEstat announced-prefixes](https://stat.ripe.net/docs/data-api/api-endpoints/announced-prefixes) response for an ASN |
+
+Every adapter converts its input to the standard format below, so the same
+validation applies. A standard feed must return a nonempty `prefixes` array:
 
 ```json
 {
@@ -194,8 +226,8 @@ IP field containing a valid CIDR of the matching address family. Networks with
 host bits set, such as `192.0.2.1/24`, are rejected rather than silently widened.
 Additional metadata fields are ignored.
 
-Only this JSON feed format is supported. HTML pages, plain-text feeds, DNS-based
-verification, and authenticated APIs do not have dedicated adapters.
+Only these formats are supported. Other HTML pages, plain-text feeds, DNS-based
+verification, and authenticated APIs do not have adapters.
 
 ## Automation
 
@@ -296,7 +328,8 @@ Run the offline unit tests from the project directory:
 python3 -m unittest discover -s tests -v
 ```
 
-The suite covers CIDR validation and deduplication, aggregation and provenance,
+The suite covers CIDR validation and deduplication, the Amazon HTML and RIPEstat
+adapters, source configuration validation, aggregation and provenance,
 JSON/TXT generation, preservation of previous data on fetch failure, temporary
 file cleanup, output-path validation, and HTTP retry behavior. Network calls are
 mocked; tests do not establish current provider availability.

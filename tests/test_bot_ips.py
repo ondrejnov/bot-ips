@@ -31,7 +31,8 @@ class BotIpsTests(unittest.TestCase):
             "https://b.test": {"prefixes": [{"ipv4Prefix": "192.0.2.128/25"},
                                             {"ipv6Prefix": "2001:db8::/32"}]},
         }
-        with patch.object(bot_ips, "fetch", side_effect=lambda url, timeout: payloads[url]):
+        with patch.object(bot_ips, "fetch",
+                          side_effect=lambda url, timeout, accept: json.dumps(payloads[url]).encode()):
             result = bot_ips.aggregate({"a": "https://a.test", "b": "https://b.test"}, 1)
         self.assertEqual(result["ipv4"], ["192.0.2.0/24"])
         self.assertEqual(result["ipv6"], ["2001:db8::/32"])
@@ -69,13 +70,47 @@ class BotIpsTests(unittest.TestCase):
     def test_cli_generates_both_files(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "custom.json"
+            sources = Path(directory) / "sources.json"
+            sources.write_text(json.dumps({"test": "https://example.com/bot.json"}))
             payload = {"prefixes": [{"ipv4Prefix": "192.0.2.0/24"},
                                     {"ipv6Prefix": "2001:db8::/32"}]}
-            with patch.object(bot_ips, "fetch", return_value=payload):
-                self.assertEqual(bot_ips.main(["--output", str(output)]), 0)
+            with patch.object(bot_ips, "fetch", return_value=json.dumps(payload).encode()):
+                self.assertEqual(bot_ips.main(["--sources", str(sources), "--output", str(output)]), 0)
             snapshot = json.loads(output.read_text())
             self.assertEqual(output.with_suffix(".txt").read_text().splitlines(),
                              snapshot["ipv4"] + snapshot["ipv6"])
+
+    def test_amazon_html_format(self):
+        page = (b'<html><pre><code class="container">{\n  "creationTime": "2026-09-08T00:00:00Z",'
+                b'\n  "prefixes": [{"ip_prefix": "192.0.2.1/32"}, {"ipv6_prefix": "2001:db8::/32"}]}'
+                b'</code></pre><pre><code>curl example</code></pre></html>')
+        data = bot_ips.from_amazon_html(page)
+        self.assertEqual(data["creationTime"], "2026-09-08T00:00:00Z")
+        self.assertEqual([str(n) for n in bot_ips.parse_prefixes(data)], ["192.0.2.1/32", "2001:db8::/32"])
+        for page in [b"<html></html>", page + page]:
+            with self.subTest(page=page), self.assertRaises(ValueError):
+                bot_ips.from_amazon_html(page)
+
+    def test_ripestat_format(self):
+        response = {"status": "ok", "data": {"query_endtime": "2026-11-28T16:00:00",
+                                             "prefixes": [{"prefix": "192.0.2.0/24"},
+                                                          {"prefix": "2001:db8::/32"}]}}
+        data = bot_ips.from_ripestat(json.dumps(response).encode())
+        self.assertEqual(data["creationTime"], "2026-11-28T16:00:00")
+        self.assertEqual([str(n) for n in bot_ips.parse_prefixes(data)], ["192.0.2.0/24", "2001:db8::/32"])
+        for response in [{"status": "error"}, {"status": "ok", "data": {}},
+                         {"status": "ok", "data": {"prefixes": [{"prefix": None}]}}]:
+            with self.subTest(response=response), self.assertRaises(ValueError):
+                bot_ips.from_ripestat(json.dumps(response).encode())
+
+    def test_source_spec(self):
+        self.assertEqual(bot_ips.source_spec("a", "https://a.test"), ("https://a.test", "prefixes"))
+        self.assertEqual(bot_ips.source_spec("a", {"url": "https://a.test", "format": "amazon-html"}),
+                         ("https://a.test", "amazon-html"))
+        for value in ["http://a.test", {"url": "https://a.test", "format": "xml"},
+                      {"url": "https://a.test", "extra": 1}, {"format": "prefixes"}]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                bot_ips.source_spec("a", value)
 
     def test_reject_overlapping_outputs(self):
         with self.assertRaises(SystemExit) as result:

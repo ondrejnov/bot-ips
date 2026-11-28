@@ -16,5 +16,13 @@
   "duckassistbot": "https://duckduckgo.com/duckassistbot.json",
   "ccbot": "https://index.commoncrawl.org/ccbot.json",
   "perplexitybot": "https://www.perplexity.ai/perplexitybot.json",
-  "perplexity-user": "https://www.perplexity.ai/perplexity-user.json"
+  "perplexity-user": "https://www.perplexity.ai/perplexity-user.json",
+  "amzn-searchbot": {
+    "url": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
+    "format": "amazon-html"
+  },
+  "facebookexternalhit": {
+    "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&sourceapp=bot-ips",
+    "format": "ripestat-announced-prefixes"
+  }
 }
