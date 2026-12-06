@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-05T13:18:45.783964+00:00",
+  "fetched_at": "2026-12-06T13:28:51.119099+00:00",
   "bots": {
     "ahrefs": {
       "url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
@@ -2365,7 +2365,7 @@
     },
     "facebookexternalhit": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&sourceapp=bot-ips",
-      "creation_time": "2026-12-05T08:00:00",
+      "creation_time": "2026-12-06T08:00:00",
       "prefixes": [
         "31.13.24.0/21",
         "31.13.64.0/18",
