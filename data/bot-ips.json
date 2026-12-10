@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-09T17:54:32.595588+00:00",
+  "fetched_at": "2026-12-10T19:40:19.439043+00:00",
   "bots": {
     "ahrefs": {
       "url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
@@ -1361,7 +1361,7 @@
     },
     "claude": {
       "url": "https://claude.com/crawling/bots.json",
-      "creation_time": "2026-10-20T00:00:00Z",
+      "creation_time": "2026-12-08T00:00:00Z",
       "prefixes": [
         "34.152.124.140/32",
         "34.153.21.190/32",
@@ -1376,6 +1376,7 @@
         "34.186.252.4/32",
         "136.79.143.251/32",
         "136.83.20.215/32",
+        "153.61.208.192/27",
         "216.73.216.0/22"
       ]
     },
@@ -2365,7 +2366,7 @@
     },
     "facebookexternalhit": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&sourceapp=bot-ips",
-      "creation_time": "2026-12-09T08:00:00",
+      "creation_time": "2026-12-10T16:00:00",
       "prefixes": [
         "31.13.24.0/21",
         "31.13.64.0/18",
@@ -2920,7 +2921,7 @@
     },
     "google-special-crawlers": {
       "url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
-      "creation_time": "2026-12-09T15:55:39.000000",
+      "creation_time": "2026-12-10T15:55:52.000000",
       "prefixes": [
         "66.249.87.0/27",
         "66.249.87.32/27",
@@ -3198,7 +3199,7 @@
     },
     "google-user-triggered-agents": {
       "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
-      "creation_time": "2026-12-09T15:55:39.000000",
+      "creation_time": "2026-12-10T15:55:52.000000",
       "prefixes": [
         "74.125.232.0/28",
         "74.125.232.16/28",
@@ -3224,7 +3225,7 @@
     },
     "google-user-triggered-fetchers": {
       "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-      "creation_time": "2026-12-09T15:55:39.000000",
+      "creation_time": "2026-12-10T15:55:52.000000",
       "prefixes": [
         "34.64.6.0/27",
         "34.64.6.32/27",
@@ -4322,7 +4323,7 @@
     },
     "google-user-triggered-fetchers-google": {
       "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
-      "creation_time": "2026-12-09T15:55:39.000000",
+      "creation_time": "2026-12-10T15:55:52.000000",
       "prefixes": [
         "64.233.172.0/27",
         "64.233.172.32/27",
@@ -4832,7 +4833,7 @@
     },
     "googlebot": {
       "url": "https://developers.google.com/search/apis/ipranges/googlebot.json",
-      "creation_time": "2026-12-09T15:55:39.000000",
+      "creation_time": "2026-12-10T15:55:52.000000",
       "prefixes": [
         "34.22.85.0/27",
         "34.64.82.64/28",
@@ -7277,6 +7278,7 @@
     "145.132.136.96/28",
     "148.113.128.0/24",
     "148.113.130.0/24",
+    "153.61.208.192/27",
     "157.55.39.0/24",
     "157.240.0.0/17",
     "157.240.192.0/18",
