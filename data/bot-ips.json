@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-10T19:40:19.439043+00:00",
+  "fetched_at": "2026-12-11T20:50:44.812256+00:00",
   "bots": {
     "ahrefs": {
       "url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
@@ -989,7 +989,7 @@
     },
     "chatgpt-user": {
       "url": "https://openai.com/chatgpt-user.json",
-      "creation_time": "2026-12-04T02:04:53.736286",
+      "creation_time": "2026-12-11T00:04:35.257489",
       "prefixes": [
         "4.151.71.176/28",
         "4.151.119.48/28",
@@ -1006,7 +1006,6 @@
         "4.201.52.48/28",
         "4.201.58.144/28",
         "4.201.67.32/28",
-        "4.201.67.144/28",
         "4.201.102.32/28",
         "4.201.102.48/28",
         "4.201.102.96/28",
@@ -1109,7 +1108,6 @@
         "20.192.5.176/28",
         "20.194.1.0/28",
         "20.195.206.224/28",
-        "20.195.206.240/28",
         "20.196.92.176/28",
         "20.196.213.160/28",
         "20.197.251.144/28",
@@ -2366,7 +2364,7 @@
     },
     "facebookexternalhit": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&sourceapp=bot-ips",
-      "creation_time": "2026-12-10T16:00:00",
+      "creation_time": "2026-12-11T16:00:00",
       "prefixes": [
         "31.13.24.0/21",
         "31.13.64.0/18",
@@ -2510,8 +2508,10 @@
         "57.145.20.0/23",
         "57.145.22.0/23",
         "57.145.24.0/23",
+        "57.145.26.0/23",
         "57.145.28.0/23",
         "57.145.30.0/23",
+        "57.145.36.0/23",
         "66.220.144.0/20",
         "66.220.144.0/21",
         "66.220.152.0/21",
@@ -2880,8 +2880,10 @@
         "2a03:2880:f38a::/48",
         "2a03:2880:f38b::/48",
         "2a03:2880:f38c::/48",
+        "2a03:2880:f38d::/48",
         "2a03:2880:f38e::/48",
         "2a03:2880:f38f::/48",
+        "2a03:2880:f392::/48",
         "2a03:2880:f800::/48",
         "2a03:2880:f802::/48",
         "2a03:2880:f803::/48",
@@ -2921,7 +2923,7 @@
     },
     "google-special-crawlers": {
       "url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
-      "creation_time": "2026-12-10T15:55:52.000000",
+      "creation_time": "2026-12-11T15:55:51.000000",
       "prefixes": [
         "66.249.87.0/27",
         "66.249.87.32/27",
@@ -3199,7 +3201,7 @@
     },
     "google-user-triggered-agents": {
       "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
-      "creation_time": "2026-12-10T15:55:52.000000",
+      "creation_time": "2026-12-11T15:55:51.000000",
       "prefixes": [
         "74.125.232.0/28",
         "74.125.232.16/28",
@@ -3225,7 +3227,7 @@
     },
     "google-user-triggered-fetchers": {
       "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-      "creation_time": "2026-12-10T15:55:52.000000",
+      "creation_time": "2026-12-11T15:55:51.000000",
       "prefixes": [
         "34.64.6.0/27",
         "34.64.6.32/27",
@@ -4323,7 +4325,7 @@
     },
     "google-user-triggered-fetchers-google": {
       "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
-      "creation_time": "2026-12-10T15:55:52.000000",
+      "creation_time": "2026-12-11T15:55:51.000000",
       "prefixes": [
         "64.233.172.0/27",
         "64.233.172.32/27",
@@ -4833,7 +4835,7 @@
     },
     "googlebot": {
       "url": "https://developers.google.com/search/apis/ipranges/googlebot.json",
-      "creation_time": "2026-12-10T15:55:52.000000",
+      "creation_time": "2026-12-11T15:55:51.000000",
       "prefixes": [
         "34.22.85.0/27",
         "34.64.82.64/28",
@@ -5515,7 +5517,6 @@
     "4.201.52.48/28",
     "4.201.58.144/28",
     "4.201.67.32/28",
-    "4.201.67.144/28",
     "4.201.102.32/27",
     "4.201.102.96/28",
     "4.201.125.59/32",
@@ -5860,7 +5861,7 @@
     "20.194.1.0/28",
     "20.195.58.189/32",
     "20.195.108.47/32",
-    "20.195.206.224/27",
+    "20.195.206.224/28",
     "20.196.92.176/28",
     "20.196.213.160/28",
     "20.197.209.11/32",
