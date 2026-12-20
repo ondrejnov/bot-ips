@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-19T10:01:07.268888+00:00",
+  "fetched_at": "2026-12-20T10:07:17.131592+00:00",
   "bots": {
     "ahrefs": {
       "url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
@@ -1359,7 +1359,7 @@
     },
     "claude": {
       "url": "https://claude.com/crawling/bots.json",
-      "creation_time": "2026-12-08T00:00:00Z",
+      "creation_time": "2026-12-19T23:26:35Z",
       "prefixes": [
         "34.152.124.140/32",
         "34.153.21.190/32",
@@ -2364,7 +2364,7 @@
     },
     "facebookexternalhit": {
       "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934&sourceapp=bot-ips",
-      "creation_time": "2026-12-19T00:00:00",
+      "creation_time": "2026-12-19T16:00:00",
       "prefixes": [
         "31.13.24.0/21",
         "31.13.64.0/18",
